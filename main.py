@@ -38,6 +38,12 @@ def validate_subject(subject):
         )
     if subject != subject.strip():
         raise ValueError("commit subject must not start or end with space")
+    if subject.endswith("."):
+        raise ValueError("commit subject must not end with a period")
+    if "broke" not in subject.lower():
+        raise ValueError("commit subject must name what broke")
+    if "undo" not in subject.lower():
+        raise ValueError("commit subject must name the fix (undo)")
     return subject
 
 
